@@ -1,7 +1,5 @@
 <?php
- 
 function verificarVencedor($jogador, $computador) {
-
     if ($jogador === $computador) {
         return "Empate";
     }
@@ -12,7 +10,7 @@ function verificarVencedor($jogador, $computador) {
         ($jogador == 2 && $computador == 1) || // Papel vence Pedra
         ($jogador == 3 && $computador == 2)    // Tesoura vence Papel
     ) {
-        return "Jogador vence"; [cite: 35]
+        return "Jogador vence";
     }
      
     return "Computador vence";
@@ -28,15 +26,15 @@ $computador_gif = "";
 $opcoes = [
     1 => [
         'nome' => 'Pedra', 
-        'gif' => 'https://media.giphy.com/media/xT9Igzo2MGGyTq1fzy/giphy.gif'
+        'img' => 'img/pedra.png' 
     ],
     2 => [
         'nome' => 'Papel', 
-        'gif' => 'https://media.giphy.com/media/3o72FfM5HJydzafgUE/giphy.gif'
+        'img' => 'img/papel.png' 
     ],
     3 => [
         'nome' => 'Tesoura', 
-        'gif' => 'https://media.giphy.com/media/26AHLBZUC1n53ozi8/giphy.gif'
+        'img' => 'img/tesoura.png' 
     ]
 ];
  
@@ -46,10 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['escolha'])) {
     $escolha_computador = rand(1, 3);
     
     $jogador_nome = $opcoes[$escolha_jogador]['nome'];
-    $jogador_gif = $opcoes[$escolha_jogador]['gif'];
+    $jogador_gif = $opcoes[$escolha_jogador]['img'];
     
     $computador_nome = $opcoes[$escolha_computador]['nome'];
-    $computador_gif = $opcoes[$escolha_computador]['gif'];
+    $computador_gif = $opcoes[$escolha_computador]['img'];
     
     $resultado = verificarVencedor($escolha_jogador, $escolha_computador);
     $jogou = true;
@@ -63,7 +61,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['escolha'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jo-Ken-Pô (Pedra, Papel e Tesoura)</title>
     <style>
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #2c3e50;
@@ -171,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['escolha'])) {
 
 <div class="container">
     <h1>Batalha: Jo-Ken-Pô</h1>
-    [cite_start]<p>Escolha sua arma para jogar contra o computador! [cite: 25]</p>
+    <p>Escolha sua arma para jogar contra o computador!</p>
 
     <form method="POST" class="escolha-form">
         <button type="submit" name="escolha" value="1" class="btn-escolha">✊ Pedra</button>
@@ -200,7 +197,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['escolha'])) {
             </div>
 
             <?php 
-                [cite_start]
                 $classe_css = "";
                 if ($resultado === "Jogador vence") {
                     $classe_css = "vitoria";
